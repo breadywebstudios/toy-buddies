@@ -371,6 +371,7 @@
     foot.className = "site-footer";
     foot.innerHTML = `<div class="container">
       <span>\u00A9 ${new Date().getFullYear()} ${esc(C.STORE_NAME || "")} \u00B7 ${esc(C.STORE_TAGLINE || "")} \u00B7 <a class="admin-link" href="admin.html" target="_blank" rel="nofollow noopener">Admin</a></span>
+      <span><a href="policies.html#privacy">Privacy</a> \u00B7 <a href="policies.html#terms">Terms</a> \u00B7 <a href="policies.html#cookies">Cookies</a> \u00B7 <a href="policies.html#refunds">Refunds</a></span>
       <span>Powered by <a href="https://webstudios.alwaysbready.me/" target="_blank" rel="noopener">Bready Web Studios</a></span></div>`;
     document.body.appendChild(foot);
     if (active === "catalog" || active === "bidding" || active === "gallery") sailingShip();
@@ -506,10 +507,11 @@
       <p style="margin:-4px 0 12px;color:var(--muted);font-weight:600">${esc(opts.note || "A free member account lets you bid on auctions and make offers.")}</p>
       <div class="tabs"><button class="btn sm" data-t="in">Sign in</button><button class="btn sm ghost" data-t="up">Join (free)</button></div>
       <form id="authForm">
-        <div class="field up-only"><label>Name</label><input name="name" autocomplete="name"></div>
-        <div class="field up-only"><label>Mobile (for winner contact)</label><input name="phone" type="tel" placeholder="05X XXX XXXX" autocomplete="tel"></div>
-        <div class="field"><label>Email</label><input name="email" type="email" required autocomplete="email"></div>
-        <div class="field"><label>Password</label><input name="password" type="password" minlength="6" required autocomplete="current-password"></div>
+        <div class="field up-only"><label for="tb-c1">Name</label><input id="tb-c1" name="name" autocomplete="name"></div>
+        <div class="field up-only"><label for="tb-c2">Mobile (for winner contact)</label><input id="tb-c2" name="phone" type="tel" placeholder="05X XXX XXXX" autocomplete="tel"></div>
+        <div class="field"><label for="tb-c3">Email</label><input id="tb-c3" name="email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="tb-c4">Password</label><input id="tb-c4" name="password" type="password" minlength="6" required autocomplete="current-password"></div>
+        <label class="up-only" style="display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;font-size:14px;font-weight:600"><input type="checkbox" name="consent" style="width:18px;height:18px;flex:none;margin-top:2px"> <span>I agree to the <a href="policies.html#privacy" target="_blank" rel="noopener">Privacy Policy</a> and <a href="policies.html#terms" target="_blank" rel="noopener">Terms</a>, and allow Toy Buddies to use my details to run my account and contact me if I win.</span></label>
         <button class="btn block" type="submit" id="authSubmit">Sign in</button>
         <p style="text-align:center;margin:10px 0 0"><a href="#" id="forgot">Forgot password?</a></p>
       </form></div>`, true);
@@ -518,6 +520,7 @@
       $$("[data-t]", m).forEach((b) => b.classList.toggle("ghost", b.dataset.t !== t));
       $$(".up-only", m).forEach((el) => el.classList.toggle("hidden", t !== "up"));
       $("[name=name]", m).required = t === "up";
+      $("[name=consent]", m).required = t === "up";
       $("#authSubmit", m).textContent = t === "up" ? "Join" : "Sign in";
     };
     $$("[data-t]", m).forEach((b) => (b.onclick = () => setMode(b.dataset.t)));
@@ -550,8 +553,8 @@
     const m = openModal(`<div class="modal-pad">
       <h2>Choose a new password</h2>
       <form id="newPwForm">
-        <div class="field"><label>New password</label><input name="pw" type="password" minlength="8" required autocomplete="new-password"></div>
-        <div class="field"><label>Repeat new password</label><input name="pw2" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="field"><label for="tb-c5">New password</label><input id="tb-c5" name="pw" type="password" minlength="8" required autocomplete="new-password"></div>
+        <div class="field"><label for="tb-c6">Repeat new password</label><input id="tb-c6" name="pw2" type="password" minlength="8" required autocomplete="new-password"></div>
         <button class="btn block" type="submit">Save password</button>
       </form></div>`, true);
     $("#newPwForm", m).onsubmit = async (e) => {

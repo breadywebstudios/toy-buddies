@@ -138,8 +138,8 @@
         ${p.price != null ? `<p style="margin:0">Listed at <b>${money(p.price)}</b></p>` : ""}
         ${p.min_offer ? `<p style="margin:4px 0 0;color:var(--muted)">Minimum offer ${money(p.min_offer)}</p>` : ""}
         <form id="offerForm" style="margin-top:14px">
-          <div class="field"><label>Your offer (${esc(C.CURRENCY)})</label><input name="amount" type="number" inputmode="decimal" min="${p.min_offer || 1}" step="any" required></div>
-          <div class="field"><label>Message (optional)</label><textarea name="message" rows="3" maxlength="500" placeholder="e.g. pickup location, bundle deal\u2026"></textarea></div>
+          <div class="field"><label for="tb-b1">Your offer (${esc(C.CURRENCY)})</label><input id="tb-b1" name="amount" type="number" inputmode="decimal" min="${p.min_offer || 1}" step="any" required></div>
+          <div class="field"><label for="tb-b2">Message (optional)</label><textarea id="tb-b2" name="message" rows="3" maxlength="500" placeholder="e.g. pickup location, bundle deal\u2026"></textarea></div>
           <button class="btn block" type="submit">Send offer</button>
         </form></div></div>`);
     $("#offerForm", m).onsubmit = async (e) => {
